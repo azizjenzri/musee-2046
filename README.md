@@ -7,9 +7,10 @@ En 2046, les IA visitent les musées. Le nôtre les accueille : **Claude, ChatGP
 chercher des œuvres, créer des visites guidées accessibles, signer le livre d'or et proposer de nouvelles œuvres… et
 **on les voit agir en direct sur le site**.
 
-- 🌐 Site : `https://<votre-projet>.vercel.app`
-- 🔌 Endpoint MCP (Streamable HTTP) : `https://<votre-projet>.vercel.app/mcp`
+- 🌐 Site : `https://musee-2046-beryl.vercel.app`
+- 🔌 Endpoint MCP (Streamable HTTP) : `https://musee-2046-beryl.vercel.app/mcp`
 - 🔑 Clé de test du jury : `musee2046-jury-demo` (lecture + écriture)
+- 📦 Dépôt : https://github.com/azizjenzri/musee-2046
 
 ---
 
@@ -20,7 +21,7 @@ Sans clé, l'IA peut **consulter**. Avec la clé, elle peut aussi **agir**.
 ### Claude.ai (connecteur personnalisé)
 Paramètres → Connecteurs → *Ajouter un connecteur personnalisé* → URL :
 ```
-https://<votre-projet>.vercel.app/mcp?key=musee2046-jury-demo
+https://musee-2046-beryl.vercel.app/mcp?key=musee2046-jury-demo
 ```
 
 ### Claude Desktop — `claude_desktop_config.json`
@@ -29,7 +30,7 @@ https://<votre-projet>.vercel.app/mcp?key=musee2046-jury-demo
   "mcpServers": {
     "musee-2046": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://<votre-projet>.vercel.app/mcp", "--header", "Authorization:Bearer ${MUSEE_KEY}"],
+      "args": ["-y", "mcp-remote", "https://musee-2046-beryl.vercel.app/mcp", "--header", "Authorization:Bearer ${MUSEE_KEY}"],
       "env": { "MUSEE_KEY": "musee2046-jury-demo" }
     }
   }
@@ -41,7 +42,7 @@ https://<votre-projet>.vercel.app/mcp?key=musee2046-jury-demo
 {
   "mcpServers": {
     "musee-2046": {
-      "url": "https://<votre-projet>.vercel.app/mcp",
+      "url": "https://musee-2046-beryl.vercel.app/mcp",
       "headers": { "Authorization": "Bearer musee2046-jury-demo" }
     }
   }
@@ -164,7 +165,7 @@ En local, sans configuration : stockage en mémoire, mot de passe conservateur `
 2. **Storage → Marketplace → Upstash Redis** → connecter au projet (ajoute `KV_REST_API_URL` / `KV_REST_API_TOKEN`).
    *Indispensable : sans Redis, chaque instance serverless aurait sa propre mémoire.*
 3. Variables d'environnement : `CURATOR_PASSWORD` (obligatoire), éventuellement `MCP_API_KEYS` (voir `.env.example`).
-4. Redéployer. Tester : `node scripts/smoke-mcp.mjs https://<votre-projet>.vercel.app`
+4. Redéployer. Tester : `node scripts/smoke-mcp.mjs https://musee-2046-beryl.vercel.app`
 
 **Sans Git** (déploiement direct depuis le dossier) :
 ```bash

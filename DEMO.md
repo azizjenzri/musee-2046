@@ -80,4 +80,4 @@
 > humain (QR code). Mode « Suivre l'IA » : le site navigue tout seul là où l'IA regarde.
 > Sécurité : clés API hachées avec droits, validation zod, humain dans la boucle, bouclier anti-injection (vitrine
 > piégée « La Grande Injection de 2031 »), limitation de débit, aucun outil destructeur, observatoire de sécurité en direct.
-> Endpoint : `https://<projet>.vercel.app/mcp` — clé de test : `musee2046-jury-demo` — Dépôt : `<lien GitHub>` — Vidéo : `<lien>`
+> Endpoint : `https://<projet>.vercel.app/mcp` — clé de test : `musee2046-jury-demo` — Dépôt : https://github.com/azizjenzri/musee-2046 — Vidéo : `<lien>`
